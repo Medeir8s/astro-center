@@ -49,6 +49,7 @@ nav a.l:hover{color:var(--gold2)}
 .card p{color:var(--muted);font-size:15px}
 .card .price{font-weight:600;color:var(--gold2);font-size:15px;margin-top:auto;padding-top:6px}
 .card .btn{margin-top:8px}
+#comece .card .btn{margin-top:auto}
 .plans{display:grid;gap:18px;margin-top:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 .plan{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:12px;min-width:0}
 .plan.hl{border-color:var(--gold);background:var(--card2)}
@@ -93,7 +94,9 @@ footer .wrap{display:flex;flex-direction:column;gap:8px}
   <div class="wrap">
     <a class="brand" href="#">André Medeiros<small>Astrologia</small></a>
     <nav>
+      <a class="l" href="#comece">Início</a>
       <a class="l" href="#servicos">Serviços</a>
+      <a class="l" href="../">App</a>
       <a class="l" href="#assinatura">Assinatura</a>
       <a class="l" href="#calculadora">Calculadora</a>
       <a class="l" href="#agenda">Agenda</a>
@@ -114,6 +117,29 @@ footer .wrap{display:flex;flex-direction:column;gap:8px}
       <a class="btn ghost" href="#agenda">Ver a agenda astrológica</a>
     </div>
     <div class="chips"><span class="chip">Pix ou cartão</span><span class="chip">Entrega por e-mail</span><span class="chip">Consultas online</span></div>
+  </div>
+</section>
+
+<section id="comece" style="padding-block:8px 24px">
+  <div class="wrap">
+    <div class="eyebrow">Comece por aqui</div>
+    <div class="grid">
+      <div class="card">
+        <h3>Relatório de Previsões 2027</h3>
+        <p>O seu ano, mês a mês, com datas. Enviado por e-mail.</p>
+        <a class="btn" data-rel href="../relatorio/">Conhecer os relatórios</a>
+      </div>
+      <div class="card">
+        <h3>Consulta online</h3>
+        <p>45 minutos ao vivo com o André, com gravação e relatório.</p>
+        <a class="btn" href="../agendar/">Escolher meu horário</a>
+      </div>
+      <div class="card">
+        <h3>App Astro Center</h3>
+        <p>Seu mapa astral virou um reino: descubra seu Sol, Ascendente e Lua e acompanhe o céu de hoje em um jogo.</p>
+        <a class="btn ghost" href="../">Conhecer o app</a>
+      </div>
+    </div>
   </div>
 </section>
 
