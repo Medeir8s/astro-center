@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Agenda · administração</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+<style>
+:root{--bg:#0c0d26;--card:#171a42;--line:#2e3170;--gold:#deb964;--gold2:#ffe096;--text:#f4f2ea;--muted:#a6a8cf;--err:#ff8a9a;--ok:#8fe0b0;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Poppins,system-ui,sans-serif;font-weight:300;line-height:1.5}
+main{max-width:640px;margin:0 auto;padding-block:26px 70px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-size:24px;font-weight:700;color:var(--gold2);margin:0 0 4px}
+h2{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:28px 0 10px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 16px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:10px}
+input,select{display:block;width:100%;margin-top:5px;background:#10123a;color:var(--text);border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;font:400 15px Poppins,system-ui,sans-serif}
+input:focus,select:focus{outline:none;border-color:var(--gold)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:420px){.row{grid-template-columns:1fr}}
+button.b{border:0;border-radius:30px;background:var(--gold2);color:var(--bg);font:600 15px Poppins,system-ui,sans-serif;padding:12px 20px;cursor:pointer}
+button.g{border:1.5px solid var(--gold);border-radius:30px;background:none;color:var(--gold2);font:500 14px Poppins,system-ui,sans-serif;padding:9px 16px;cursor:pointer}
+button:disabled{opacity:.5;cursor:wait}
+.acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.msg{font-size:14px;min-height:20px;margin:10px 0 0}.msg.e{color:var(--err)}.msg.o{color:var(--ok)}
+.semana h3{margin:16px 0 8px;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.linha{display:grid;grid-template-columns:66px 1fr;gap:8px;align-items:center;margin-bottom:8px}
+.linha .d{font-size:13px;line-height:1.2}.linha .d b{display:block;font-weight:600;font-size:15px}.linha .d small{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+.as{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:8px}
+.s{border-radius:12px;padding:8px 2px;font:500 14px Poppins,system-ui,sans-serif;cursor:pointer;border:1.5px solid var(--gold);background:#10123a;color:var(--text);text-align:center;min-height:44px}
+.s small{display:block;font-size:9.5px;font-weight:400;letter-spacing:.04em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 3px}
+.s.site{border-color:#6bd39b;background:#12302f}.s.man{border-color:#e08fd0;background:#331a45}.s.res{border-color:#d9b24a;background:#332c14}.s.blq{border-color:#555a8a;background:#1b1d44;color:#9a9ecb}
+.s.on{outline:2px solid var(--gold2)}
+.leg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:8px 0}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:4px;border:1.5px solid;vertical-align:-1px;margin-right:5px}
+.item{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.item:last-child{border-bottom:0}.item small{display:block;color:var(--muted);font-size:12px}
+a{color:var(--gold2)}
+#detalhe{margin-top:14px;display:none}
+.tag{display:inline-block;font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border-radius:20px;padding:1px 8px;border:1px solid var(--line);color:var(--muted);margin-left:6px}
+</style>
+</head>
+<body>
+<main>
+<div id="login">
+<h1>Agenda do André</h1>
+<p class="sub">Área restrita. Digite a senha para continuar.</p>
+<div class="card"><label>Senha<input type="password" id="senha" autocomplete="current-password"></label>
+<button class="b" id="entrar" type="button">Entrar</button><p class="msg e" id="lerr"></p></div>
+</div>
+
+<div id="painel" hidden>
+<h1>Agenda do André</h1>
+<p class="sub">Horário de Brasília. <a href="#" id="sair">Sair</a> · <a href="./">ver a página pública</a></p>
+
+<h2>Marcar cliente do WhatsApp</h2>
+<form class="card" id="fm">
+<div class="row"><label>Data<input type="date" id="mdata" required></label><label>Hora<input type="time" id="mhora" step="900" required></label></div>
+<label>Nome do cliente<input type="text" id="mnome" maxlength="120" required></label>
+<div class="row"><label>WhatsApp (opcional)<input type="tel" id="mzap" inputmode="tel" placeholder="(41) 90000-0000"></label><label>Observação (opcional)<input type="text" id="mobs" maxlength="200" placeholder="ex.: pago por Pix"></label></div>
+<button class="b" type="submit">Marcar horário</button><p class="msg" id="mmsg"></p>
+</form>
+
+<h2>Mapa de horários</h2>
+<div class="leg"><span><i style="border-color:var(--gold)"></i>livre</span><span><i style="border-color:#6bd39b"></i>site (pago)</span><span><i style="border-color:#d9b24a"></i>aguardando pagamento</span><span><i style="border-color:#e08fd0"></i>WhatsApp</span><span><i style="border-color:#555a8a"></i>bloqueado</span></div>
+<p class="sub" style="margin:0">Toque num horário livre para preencher o formulário acima, ou num ocupado para ver os detalhes.</p>
+<div id="mapa"></div>
+<div class="card" id="detalhe"></div>
+
+<h2>Próximos atendimentos</h2>
+<div class="card" id="lista"></div>
+
+<h2>Bloquear horário ou abrir encaixe</h2>
+<form class="card" id="fb">
+<div class="row"><label>Data<input type="date" id="bdata" required></label><label>Hora<input type="time" id="bhora" step="900" required></label></div>
+<div class="acoes"><button class="g" type="button" data-a="bloquear">Bloquear (some da agenda)</button><button class="g" type="button" data-a="abrir">Abrir encaixe (aparece livre)</button></div>
+<p class="msg" id="bmsg"></p>
+</form>
+<div class="card" id="extras" style="margin-top:10px" hidden></div>
+</div>
+</main>
+
+<script src="config.js"></script>
+<script>
+(function(){
+const $=id=>document.getElementById(id),cfg=window.AGENDA_CONFIG||{};
+const hdr={'apikey':cfg.SUPABASE_ANON,'Authorization':'Bearer '+cfg.SUPABASE_ANON,'Content-Type':'application/json'};
+const ADM=cfg.FUNCAO_HORARIOS.replace('horarios-livres','agenda-admin');
+let senha=null,mapa=[],dados={agendamentos:[],extras:[],bloqueios:[]};
+const SEM={dom:'dom',seg:'seg',ter:'ter',qua:'qua',qui:'qui',sex:'sex','sáb':'sáb'};
+const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const fd=s=>s.slice(8,10)+'/'+s.slice(5,7);
+async function adm(acao,extra){
+  const r=await fetch(ADM,{method:'POST',headers:hdr,body:JSON.stringify({senha,acao,...extra})});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok){const e=new Error(j.erro||'Erro.');e.status=r.status;throw e}return j}
+function msg(id,t,tipo){const m=$(id);m.textContent=t||'';m.className='msg '+(tipo||'')}
+function key(t){return t.slice(0,16)}
+function segunda(data){const d=new Date(data+'T12:00:00Z'),w=(d.getUTCDay()+6)%7;d.setUTCDate(d.getUTCDate()-w);return d.toISOString().slice(0,10)}
+const zapLink=n=>n?'https://wa.me/'+(n.length<=11?'55':'')+n:null;
+async function carrega(){
+  const [pub,adminD]=await Promise.all([fetch(cfg.FUNCAO_HORARIOS,{headers:hdr}).then(r=>r.json()),adm('listar')]);
+  dados=adminD;mapa=pub.dias||[];pinta();lista();extras()}
+function infoSlot(t){
+  const k=key(t);
+  const ag=dados.agendamentos.find(a=>key(a.t)===k);if(ag)return{tipo:ag.status==='pago'?'site':ag.status==='manual'?'man':'res',ag};
+  if(dados.bloqueios.some(b=>key(b.t)===k))return{tipo:'blq'};
+  return null}
+function pinta(){
+  const box=$('mapa');box.innerHTML='';
+  // junta os horários do mapa público com os ocupados que ele já não mostra (ex.: manuais fora do padrão)
+  const dias=JSON.parse(JSON.stringify(mapa));
+  const porData={};dias.forEach(d=>porData[d.data]=d);
+  dados.agendamentos.concat(dados.bloqueios.map(b=>({...b,bl:1}))).forEach(a=>{
+    const dt=a.t.slice(0,10);
+    if(!porData[dt]){const d=new Date(dt+'T12:00:00Z');porData[dt]={data:dt,semana:['dom','seg','ter','qua','qui','sex','sáb'][d.getUTCDay()],horarios:[]};dias.push(porData[dt])}
+    if(!porData[dt].horarios.some(h=>key(h.t)===key(a.t)))porData[dt].horarios.push({h:a.t.slice(11,16),t:a.t,livre:false})});
+  dias.sort((a,b)=>a.data<b.data?-1:1);dias.forEach(d=>d.horarios.sort((a,b)=>a.t<b.t?-1:1));
+  const semanas=[];dias.forEach(d=>{const k=segunda(d.data);let w=semanas[semanas.length-1];if(!w||w.k!==k){w={k,dias:[]};semanas.push(w)}w.dias.push(d)});
+  semanas.forEach(w=>{
+    const sec=document.createElement('div');sec.className='semana';sec.innerHTML='<h3>Semana de '+fd(w.k)+'</h3>';
+    w.dias.forEach(d=>{
+      const l=document.createElement('div');l.className='linha';
+      l.innerHTML='<div class="d"><small>'+d.semana+'</small><b>'+d.data.slice(8,10)+' '+MES[+d.data.slice(5,7)-1]+'</b></div>';
+      const as=document.createElement('div');as.className='as';
+      d.horarios.forEach(h=>{
+        const inf=infoSlot(h.t);const b=document.createElement('button');b.type='button';
+        b.className='s '+(inf?inf.tipo:'');
+        const nome=inf&&inf.ag?inf.ag.nome.split(' ')[0]:inf?'bloq.':(h.livre?'':'fechado');
+        b.innerHTML=h.h+(nome?'<small>'+nome+'</small>':'');
+        b.onclick=()=>toque(d,h,inf);as.appendChild(b)});
+      l.appendChild(as);sec.appendChild(l)});
+    box.appendChild(sec)})}
+function toque(d,h,inf){
+  const det=$('detalhe');det.style.display='block';
+  if(!inf){$('mdata').value=d.data;$('mhora').value=h.h;det.style.display='none';$('mnome').focus();window.scrollTo({top:$('fm').offsetTop-20,behavior:'smooth'});return}
+  if(inf.tipo==='blq'){det.innerHTML='<b>'+fd(d.data)+' às '+h.h+'</b> está bloqueado.<div class="acoes"><button class="g" id="dd">Desbloquear</button></div>';
+    $('dd').onclick=async()=>{try{await adm('desbloquear',{inicio:h.t});await carrega();det.style.display='none'}catch(e){msg('bmsg',e.message,'e')}};return}
+  const a=inf.ag,z=zapLink(a.whatsapp);
+  det.innerHTML='<b>'+fd(d.data)+' às '+h.h+'</b><span class="tag">'+(a.status==='pago'?'site · pago':a.status==='manual'?'WhatsApp':'aguardando pagamento')+'</span><br>'+a.nome+(a.email?'<br>'+a.email:'')+(z?'<br><a href="'+z+'" target="_blank" rel="noopener">'+a.whatsapp+'</a>':'')+(a.obs?'<br><small>'+a.obs+'</small>':'')+'<div class="acoes"><button class="g" id="lb">Liberar este horário</button></div>';
+  $('lb').onclick=()=>liberar(a)}
+async function liberar(a){
+  if(a.status==='pago'&&!confirm('Esse cliente JÁ PAGOU pelo site. Liberar o horário não devolve o dinheiro (reembolse no Mercado Pago). Liberar mesmo assim?'))return;
+  try{await adm('liberar',{id:a.id});$('detalhe').style.display='none';await carrega()}catch(e){alert(e.message)}}
+function lista(){
+  const box=$('lista');const ags=dados.agendamentos.filter(a=>a.status!=='reservado'||true);
+  if(!ags.length){box.textContent='Nenhum atendimento marcado.';return}
+  box.innerHTML='';
+  ags.forEach(a=>{const d=document.createElement('div');d.className='item';const z=zapLink(a.whatsapp);
+    d.innerHTML='<div><b>'+fd(a.t.slice(0,10))+' às '+a.t.slice(11,16)+'</b> · '+a.nome+'<span class="tag">'+(a.status==='pago'?'site · pago':a.status==='manual'?'WhatsApp':'aguardando')+'</span><small>'+(z?'<a href="'+z+'" target="_blank" rel="noopener">'+a.whatsapp+'</a>':'sem WhatsApp')+(a.obs?' · '+a.obs:'')+'</small></div>';
+    const b=document.createElement('button');b.className='g';b.textContent='Liberar';b.onclick=()=>liberar(a);d.appendChild(b);box.appendChild(d)})}
+function extras(){
+  const box=$('extras');const l=dados.extras;if(!l.length){box.hidden=true;return}
+  box.hidden=false;box.innerHTML='<small style="color:var(--muted)">Encaixes abertos</small>';
+  l.forEach(x=>{const d=document.createElement('div');d.className='item';d.innerHTML='<div>'+fd(x.t.slice(0,10))+' às '+x.t.slice(11,16)+'</div>';
+    const b=document.createElement('button');b.className='g';b.textContent='Fechar';b.onclick=async()=>{try{await adm('fechar',{inicio:x.t});await carrega()}catch(e){msg('bmsg',e.message,'e')}};d.appendChild(b);box.appendChild(d)})}
+async function entrar(){
+  senha=$('senha').value;msg('lerr','');
+  try{await carrega();try{sessionStorage.setItem('agsenha',senha)}catch(e){}
+    $('login').hidden=true;$('painel').hidden=false}
+  catch(e){senha=null;msg('lerr',e.status===401?'Senha incorreta.':(e.message||'Erro ao entrar.'),'e')}}
+$('entrar').onclick=entrar;$('senha').addEventListener('keydown',e=>{if(e.key==='Enter')entrar()});
+$('sair').onclick=e=>{e.preventDefault();try{sessionStorage.removeItem('agsenha')}catch(x){}location.reload()};
+$('fm').addEventListener('submit',async e=>{
+  e.preventDefault();msg('mmsg','');const btn=e.submitter;btn.disabled=true;
+  try{await adm('adicionar',{inicio:$('mdata').value+'T'+$('mhora').value,nome:$('mnome').value,whatsapp:$('mzap').value,obs:$('mobs').value});
+    msg('mmsg','Horário marcado.','o');$('mnome').value=$('mzap').value=$('mobs').value='';await carrega()}
+  catch(x){msg('mmsg',x.message,'e')}btn.disabled=false});
+document.querySelectorAll('#fb [data-a]').forEach(b=>b.onclick=async()=>{
+  msg('bmsg','');if(!$('bdata').value||!$('bhora').value)return msg('bmsg','Informe data e hora.','e');
+  try{await adm(b.dataset.a,{inicio:$('bdata').value+'T'+$('bhora').value});msg('bmsg','Feito.','o');await carrega()}catch(x){msg('bmsg',x.message,'e')}});
+try{const s=sessionStorage.getItem('agsenha');if(s){$('senha').value=s;entrar()}}catch(e){}
+})();
+</script>
+</body>
+</html>
