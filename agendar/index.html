@@ -58,6 +58,15 @@ button.pagar:disabled{opacity:.55;cursor:not-allowed}
 .err{color:var(--err);font-size:14px;min-height:20px;margin:10px 0 0}
 .zap{display:block;text-align:center;margin-top:18px;font-size:14px}
 a{color:var(--gold2)}
+.preco s{color:var(--muted);font-size:17px;font-weight:400;margin-right:8px}
+.presente{background:linear-gradient(135deg,#2a2163,#1d2150);border:1.5px solid #b9a8ff;border-radius:14px;padding:12px 16px;margin:0 0 14px;font-size:14.5px}
+.presente b{color:var(--gold2);font-weight:600}
+.cupom{display:flex;gap:8px;align-items:flex-end}
+.cupom label.f{flex:1;margin-bottom:0}
+.cupom input{text-transform:uppercase}
+.cupom button{flex:none;min-height:50px;border-radius:12px;border:1.5px solid var(--gold);background:none;color:var(--gold2);font:500 15px Poppins,system-ui,sans-serif;padding:0 16px;cursor:pointer}
+.cupmsg{font-size:13px;min-height:18px;margin:6px 0 10px;color:var(--muted)}
+.cupmsg.bom{color:var(--gold2)}.cupmsg.ruim{color:var(--err)}
 </style>
 </head>
 <body>
@@ -66,6 +75,7 @@ a{color:var(--gold2)}
 <h1>Consulta de astrologia com André Medeiros</h1>
 <p class="sub">Escolha o dia e o horário, preencha seus dados de nascimento e pague. O horário é confirmado na hora.</p>
 
+<p class="presente" id="presente" hidden></p>
 <div class="inclui">
 <ul>
 <li><span><b>Consulta online de 45 minutos</b><small>Por videochamada, com a leitura do seu mapa: previsões, carreira, finanças e ciclos.</small></span></li>
@@ -73,7 +83,7 @@ a{color:var(--gold2)}
 <li><span><b>Relatório de previsões dos 12 meses seguintes</b><small>Contados a partir do dia da consulta, com um capítulo da interpretação do seu mapa pessoal.</small></span></li>
 <li><span><b>Nota fiscal</b></span></li>
 </ul>
-<div class="preco"><span>Valor total</span><b>R$ 150</b></div>
+<div class="preco"><span>Valor total</span><span><s id="de" hidden>R$ 150</s><b id="valor">R$ 150</b></span></div>
 </div>
 
 <form id="f" novalidate>
@@ -96,6 +106,11 @@ a{color:var(--gold2)}
 <label class="f">WhatsApp (opcional)<input type="tel" id="zap" autocomplete="tel" inputmode="tel" placeholder="(41) 90000-0000"></label>
 <label class="f">CPF (para a nota fiscal)<input type="text" id="cpf" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="000.000.000-00"></label>
 </div>
+<div class="cupom">
+<label class="f">Cupom (se tiver)<input type="text" id="cupom" autocomplete="off" maxlength="20" autocapitalize="characters" spellcheck="false"></label>
+<button type="button" id="aplicar">Aplicar</button>
+</div>
+<p class="cupmsg" id="cupmsg" aria-live="polite"></p>
 <label class="chk"><input type="checkbox" id="aceite"><span>Li e aceito a <a href="politica.html" target="_blank" rel="noopener">política de privacidade</a>. Entendo que a consulta é orientação e autoconhecimento e que será gravada.</span></label>
 
 <div class="resumo" id="resumo">Escolha um horário livre para continuar.</div>
@@ -108,6 +123,7 @@ a{color:var(--gold2)}
 
 <script src="../motor/cidades.js"></script>
 <script src="config.js"></script>
+<script src="../cupons.js"></script>
 <script>
 (function(){
 const $=id=>document.getElementById(id),cfg=window.AGENDA_CONFIG||{};
@@ -117,6 +133,28 @@ const wa=t=>'https://wa.me/'+(cfg.WHATSAPP||'')+'?text='+encodeURIComponent(t);
 $('zapDuvida').href=wa('Olá, André! Tenho uma dúvida sobre a consulta de astrologia.');
 $('zapEncaixe').href=wa('Olá, André! Quero pedir um encaixe para a consulta de astrologia em um fim de semana.');
 let dias=[],horaSel=null,cidade=null,verTudo=false;
+// ---- cupom de parceria: vem do link (?cupom=PRISCILA) ou fica guardado no aparelho desde o Mapa Infantil
+const BASE=window.PRECO_CONSULTA||150,CUP=window.CUPONS||{};
+let cupom=window.cupomAtual?window.cupomAtual():'';
+const reais=v=>'R$ '+String(v).replace('.',',');
+const preco=()=>cupom&&CUP[cupom]?CUP[cupom].consulta:BASE;
+const txtBtn=()=>'Reservar horário e pagar '+reais(preco());
+function mostraCupom(){
+  const msg=$('cupmsg'),pr=$('presente');
+  $('valor').textContent=reais(preco());$('de').hidden=!cupom;$('btn').textContent=txtBtn();
+  if(!cupom){pr.hidden=true;return}
+  $('cupom').value=cupom;
+  pr.innerHTML='🎁 <b>Presente da '+CUP[cupom].parceira+':</b> com o cupom <b>'+cupom+'</b>, a sua consulta sai de '+reais(BASE)+' por <b style="white-space:nowrap">'+reais(preco())+'</b>.';pr.hidden=false;
+  msg.className='cupmsg bom';msg.textContent='✓ Cupom '+cupom+' aplicado: '+reais(preco())+' no lugar de '+reais(BASE)+'.'}
+function aplicar(){
+  const v=$('cupom').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,''),msg=$('cupmsg');
+  if(!v){cupom='';window.guardarCupom&&window.guardarCupom('');msg.className='cupmsg';msg.textContent='';mostraCupom();return}
+  if(CUP[v]){cupom=v;window.guardarCupom&&window.guardarCupom(v);mostraCupom()}
+  else{cupom='';mostraCupom();msg.className='cupmsg ruim';msg.textContent='Cupom não encontrado. Confira as letras. Sem cupom, o valor é '+reais(BASE)+'.'}}
+$('aplicar').addEventListener('click',aplicar);
+$('cupom').addEventListener('change',aplicar);
+$('cupom').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();aplicar()}});
+mostraCupom();
 const fmtData=s=>s.slice(8,10)+'/'+s.slice(5,7);
 const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
 function resumo(){
@@ -181,12 +219,12 @@ $('f').addEventListener('submit',async e=>{
   try{
     const r=await fetch(cfg.FUNCAO_RESERVA,{method:'POST',headers:{...hdr,'Content-Type':'application/json'},
       body:JSON.stringify({inicio:horaSel.t,nome:$('nome').value.trim(),email:$('email').value.trim(),whatsapp:z||null,cpf:$('cpf').value,
-        data:$('data').value,hora:$('semhora').checked?null:$('hora').value,cidade:cidade.nome,lat:cidade.lat,lon:cidade.lon,fuso:cidade.fuso,aceite:true})});
+        data:$('data').value,hora:$('semhora').checked?null:$('hora').value,cidade:cidade.nome,lat:cidade.lat,lon:cidade.lon,fuso:cidade.fuso,aceite:true,cupom:cupom||null})});
     const j=await r.json();
-    if(r.status===409){err.textContent=j.erro;horaSel=null;verTudo=false;btn.textContent='Reservar horário e pagar R$ 150';await carrega();resumo();return}
+    if(r.status===409){err.textContent=j.erro;horaSel=null;verTudo=false;btn.textContent=txtBtn();await carrega();resumo();return}
     if(!r.ok||!j.pagamento)throw new Error(j.erro||'Erro ao abrir o pagamento.');
     location.href=j.pagamento;
-  }catch(x){err.textContent=x.message||'Erro. Tente de novo.';btn.disabled=false;btn.textContent='Reservar horário e pagar R$ 150'}
+  }catch(x){err.textContent=x.message||'Erro. Tente de novo.';btn.disabled=false;btn.textContent=txtBtn()}
 });
 if(new URLSearchParams(location.search).get('erro'))$('err').textContent='O pagamento não foi concluído. Se o horário ainda estiver livre, você pode tentar de novo.';
 })();

@@ -3,10 +3,46 @@
 <title>Pedido recebido · André Medeiros</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700&display=swap">
 <style>:root{color-scheme:dark}body{margin:0;background:#0c0d26;color:#f4f2ea;font-family:Poppins,system-ui,sans-serif;font-weight:300;text-align:center;padding:16vh 24px;line-height:1.6}
-h1{color:#ffe096;font-weight:700;font-size:30px;margin:0 0 12px}p{max-width:460px;margin:0 auto 14px;color:#c9cbe8}a{color:#ffe096}</style></head>
+h1{color:#ffe096;font-weight:700;font-size:30px;margin:0 0 12px}p{max-width:460px;margin:0 auto 14px;color:#c9cbe8}a{color:#ffe096}
+.oferta{max-width:460px;margin:34px auto 0;text-align:left;background:linear-gradient(135deg,#2a2163,#171a42);border:1.5px solid #deb964;border-radius:18px;padding:20px 20px 22px}
+.oferta small{display:block;color:#deb964;font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.oferta h2{color:#ffe096;font-size:21px;line-height:1.25;margin:0 0 8px;font-weight:700}
+.oferta p{margin:0 0 14px;max-width:none}
+.oferta s{color:#a6a8cf}
+.oferta .preco b{color:#ffe096;font-size:22px}
+.oferta a.btn{display:block;text-align:center;text-decoration:none;border-radius:40px;background:#ffe096;color:#0c0d26;font-weight:700;font-size:17px;padding:15px}</style></head>
 <body>
 <h1 id="t">Pagamento recebido ✨</h1>
 <p id="m">Seu Relatório de Previsões 2027 está sendo preparado e chegará no e-mail que você informou, geralmente em algumas horas.</p>
 <p>Não chegou? Olhe a caixa de spam e a aba Promoções. Qualquer dúvida, fale comigo no Instagram <a href="https://instagram.com/andreastrologia">@andreastrologia</a>.</p>
-<script>if(new URLSearchParams(location.search).get('p')){document.getElementById('t').textContent='Pagamento em análise';document.getElementById('m').textContent='Assim que o Mercado Pago confirmar o pagamento (o Pix costuma ser na hora), seu relatório será preparado e enviado ao seu e-mail.'}</script>
+
+<div class="oferta" id="oferta" hidden>
+  <small>E agora, o seu mapa</small>
+  <h2>Uma consulta para você, pai ou mãe</h2>
+  <p>45 minutos ao vivo, online, com o André: a leitura do seu mapa, os seus ciclos e as suas perguntas. Muitas vezes, entender o próprio céu ajuda a entender o encontro com o céu do filho.</p>
+  <p class="preco" id="ofertaPreco">R$ 150</p>
+  <a class="btn" id="ofertaLink" href="../agendar/">Escolher meu horário</a>
+</div>
+
+<script src="../cupons.js"></script>
+<script>
+(function(){
+const $=id=>document.getElementById(id),pend=new URLSearchParams(location.search).get('p');
+// A página do Mapa Infantil marca 'ac_ultimo'; a marca vale só para este retorno (fica na aba, se recarregar).
+let ultimo='';try{ultimo=sessionStorage.getItem('ac_ultimo')||localStorage.getItem('ac_ultimo')||'';
+  if(ultimo)sessionStorage.setItem('ac_ultimo',ultimo);localStorage.removeItem('ac_ultimo')}catch(e){}
+const infantil=ultimo==='infantil';
+const produto=infantil?'O Mapa Infantil':'Seu Relatório de Previsões 2027';
+if(pend){$('t').textContent='Pagamento em análise';$('m').textContent='Assim que o Mercado Pago confirmar o pagamento (o Pix costuma ser na hora), '+(infantil?'o Mapa Infantil':'seu relatório')+' será preparado e enviado ao seu e-mail.'}
+else $('m').textContent=produto+' está sendo preparado e chegará no e-mail que você informou, geralmente em algumas horas.';
+// Depois do Mapa Infantil: oferece a consulta dos pais (com o desconto do cupom, se houver)
+if(infantil){
+  const cupom=window.cupomAtual?window.cupomAtual():'',c=cupom&&window.CUPONS[cupom],base=window.PRECO_CONSULTA||150;
+  const reais=v=>'R$ '+String(v).replace('.',',');
+  if(c){$('ofertaPreco').innerHTML='Com o cupom <b>'+cupom+'</b>: <s>'+reais(base)+'</s> <b>'+reais(c.consulta)+'</b>';$('ofertaLink').href='../agendar/?cupom='+encodeURIComponent(cupom)}
+  else $('ofertaPreco').innerHTML='<b>'+reais(base)+'</b> · com gravação e nota fiscal';
+  $('oferta').hidden=false;
+}
+})();
+</script>
 </body></html>

@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mapa Infantil · O céu do seu filho em um livro · André Medeiros</title>
+<meta name="description" content="Livro ilustrado com o mapa astral e os números da criança: como ela vê o pai e a mãe, como aprende, seus talentos e conselhos práticos para o dia a dia. R$ 38, PDF no seu e-mail.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mapa Infantil · O céu do seu filho em um livro">
+<meta property="og:description" content="Como a criança vê o pai e a mãe, como aprende, seus talentos e conselhos práticos para o dia a dia. Livro ilustrado em PDF, R$ 38.">
+<meta property="og:image" content="https://medeir8s.github.io/astro-center/infantil/img/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://medeir8s.github.io/astro-center/infantil/">
+<meta name="theme-color" content="#0c0d26">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+<style>
+:root{--bg:#0c0d26;--card:#171a42;--line:#2e3170;--gold:#deb964;--gold2:#ffe096;--text:#f4f2ea;--muted:#a6a8cf;--err:#ff8a9a;--lilas:#b9a8ff;--rosa:#ffb3c7;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:radial-gradient(1200px 700px at 50% -10%,#2b2470 0,var(--bg) 60%) fixed;color:var(--text);font-family:Poppins,system-ui,sans-serif;font-weight:300;line-height:1.55}
+main{max-width:560px;margin:0 auto;padding-block:30px 60px;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.sel{display:inline-block;background:var(--gold);color:var(--bg);font-weight:700;font-size:12px;letter-spacing:.08em;padding:6px 14px;border-radius:30px}
+h1{font-weight:700;font-size:33px;line-height:1.12;margin:16px 0 10px;color:var(--gold2);text-wrap:balance}
+h1 em{font-style:normal;color:var(--lilas)}
+.sub{color:var(--muted);margin:0 0 20px;font-size:16px}
+h2{font-size:15px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:36px 0 12px}
+p{margin:0}
+a{color:var(--gold2)}
+.cta{display:block;width:100%;text-align:center;text-decoration:none;border:0;border-radius:40px;background:var(--gold2);color:var(--bg);font:700 18px Poppins,system-ui,sans-serif;padding:16px;cursor:pointer}
+.cta small{display:block;font-weight:500;font-size:13px;opacity:.8}
+.selos{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin:12px 0 0;font-size:13px;color:var(--muted)}
+.selos span::before{content:"✦ ";color:var(--gold)}
+/* presente do cupom */
+.presente{display:flex;gap:12px;align-items:flex-start;background:linear-gradient(135deg,#2a2163,#1d2150);border:1.5px solid var(--lilas);border-radius:16px;padding:14px 16px;margin:0 0 20px}
+.presente .ic{font-size:26px;line-height:1}
+.presente b{color:var(--gold2);font-weight:600}
+.presente p{font-size:14.5px}
+.presente s{color:var(--muted)}
+.presente .v,.presente s{white-space:nowrap}
+/* amostras do livro */
+.galeria{display:grid;grid-auto-flow:column;grid-auto-columns:62%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;margin:0 -2px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.galeria figure{margin:0;scroll-snap-align:start}
+.galeria img{display:block;width:100%;height:auto;aspect-ratio:909/1287;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.45);background:#efeaff}
+.galeria figcaption{font-size:12.5px;color:var(--muted);margin-top:8px;text-align:center}
+.dica{font-size:12.5px;color:var(--muted);text-align:center;margin-top:2px}
+/* conteúdo */
+.lista{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;margin:0;list-style:none;display:grid;gap:11px}
+.lista li{display:flex;gap:12px;align-items:flex-start;font-size:15px}
+.lista li::before{content:"✦";color:var(--gold);flex:none;margin-top:1px}
+.lista li b{font-weight:500}.lista li small{display:block;color:var(--muted);font-size:13px}
+.passos{counter-reset:p;display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.passos li{counter-increment:p;display:flex;gap:12px;align-items:center;font-size:15px}
+.passos li::before{content:counter(p);flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:1.5px solid var(--gold);color:var(--gold2);font-weight:600;font-size:14px}
+/* formulário (igual ao do relatório) */
+.form{background:rgba(23,26,66,.55);border:1.5px solid var(--line);border-radius:20px;padding:18px 16px 20px;margin-top:8px}
+.form h2:first-child{margin-top:4px}
+label.f{display:block;margin-bottom:14px;font-size:14px;color:var(--muted)}
+input[type=text],input[type=email],input[type=date],input[type=time]{display:block;width:100%;margin-top:6px;background:#10123a;color:var(--text);border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;font:400 16px Poppins,system-ui,sans-serif;min-height:50px}
+input:focus{outline:none;border-color:var(--gold)}
+input:disabled{opacity:.5}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:420px){.row{grid-template-columns:1fr}}
+.sexo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}
+.sexo label{display:flex;gap:10px;align-items:center;justify-content:center;background:#10123a;border:1.5px solid var(--line);border-radius:12px;padding:12px;font-size:15px;cursor:pointer}
+.sexo label:has(input:checked){border-color:var(--gold);background:#1d2150;color:var(--gold2)}
+.sexo input{accent-color:var(--gold);width:19px;height:19px;margin:0}
+.rot{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted);margin:8px 0}
+.chk input{accent-color:var(--gold);width:19px;height:19px;margin-top:2px;flex:none}
+.city{position:relative}
+#lista{position:absolute;z-index:5;left:0;right:0;top:100%;margin-top:4px;background:#10123a;border:1.5px solid var(--gold);border-radius:12px;display:none;max-height:260px;overflow-y:auto}
+#lista button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--text);padding:12px 14px;font:300 15px Poppins,system-ui,sans-serif;cursor:pointer}
+#lista button:hover,#lista button:focus{background:#1d2150}
+.ok{color:var(--gold2);font-size:13px;margin-top:6px}
+.cupom{display:flex;gap:8px;align-items:flex-end}
+.cupom label.f{flex:1;margin-bottom:0}
+.cupom input{text-transform:uppercase}
+.cupom button{flex:none;min-height:50px;border-radius:12px;border:1.5px solid var(--gold);background:none;color:var(--gold2);font:500 15px Poppins,system-ui,sans-serif;padding:0 16px;cursor:pointer}
+.cupmsg{font-size:13px;min-height:18px;margin:6px 0 10px;color:var(--muted)}
+.cupmsg.bom{color:var(--gold2)}.cupmsg.ruim{color:var(--err)}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 12px;font-size:15px;color:var(--muted)}
+.total b{font-size:30px;font-weight:700;color:var(--gold2)}
+button.pagar{width:100%;border:0;border-radius:40px;background:var(--gold2);color:var(--bg);font:700 18px Poppins,system-ui,sans-serif;padding:17px;cursor:pointer}
+button.pagar:disabled{opacity:.55;cursor:wait}
+.err{color:var(--err);font-size:14px;min-height:20px;margin:10px 0 0}
+.nota{font-size:12.5px;color:var(--muted);margin-top:14px}
+/* dúvidas */
+details{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:0 16px;margin-bottom:8px}
+summary{cursor:pointer;list-style:none;padding:14px 0;font-weight:500;font-size:15px;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--gold);font-size:20px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{padding:0 0 14px;color:var(--muted);font-size:14.5px}
+.zap{display:block;text-align:center;margin-top:16px;font-size:14px}
+footer{text-align:center;font-size:12.5px;color:var(--muted);margin-top:34px}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<span class="sel">MAPA INFANTIL · UMA ORIENTAÇÃO AOS PAIS</span>
+<h1>O céu do seu filho, <em>em um livro feito para os pais</em></h1>
+<p class="sub">Um livro ilustrado com o mapa astral e os números da criança: como ela vê o pai e a mãe, como aprende, seus talentos e conselhos práticos para o dia a dia.</p>
+
+<div class="presente" id="presente" hidden>
+  <span class="ic" aria-hidden="true">🎁</span>
+  <p id="presenteTxt"></p>
+</div>
+
+<a class="cta" href="#pedido">Quero o mapa do meu filho<small>R$ 38 · PDF no seu e-mail</small></a>
+<div class="selos"><span>Pix ou cartão</span><span>Entrega por e-mail</span><span>Feito pelo André</span></div>
+
+<h2>Veja por dentro</h2>
+<div class="galeria" tabindex="0" aria-label="Páginas de exemplo do livro">
+  <figure><img src="img/capa.jpg" alt="Capa do livro: O céu da Luna Teste Exemplo, com a mandala dourada do mapa do nascimento" width="909" height="1287"><figcaption>A capa, com o nome completo e o céu do nascimento</figcaption></figure>
+  <figure><img src="img/ve-o-pai.jpg" alt="Página Como Luna vê o pai, com ilustração do Sol em dourado" width="909" height="1287" loading="lazy"><figcaption>Como a criança vê o pai</figcaption></figure>
+  <figure><img src="img/vocacao.jpg" alt="Página A vocação de Luna, com ilustração de uma montanha e uma estrela no topo" width="909" height="1287" loading="lazy"><figcaption>A vocação e os talentos</figcaption></figure>
+  <figure><img src="img/numeros.jpg" alt="Página Os números mágicos, com a numerologia do nome e da data" width="909" height="1287" loading="lazy"><figcaption>Os números do nome e da data</figcaption></figure>
+</div>
+<p class="dica">Exemplo feito para a Luna, uma criança fictícia. Arraste para o lado →</p>
+
+<h2>O que vem no livro</h2>
+<ul class="lista">
+  <li><span><b>O céu do dia em que nasceu</b><small>O mapa astral da criança, desenhado e explicado com carinho.</small></span></li>
+  <li><span><b>Sol, Lua e Ascendente</b><small>O jeito de ser, de sentir e de chegar ao mundo.</small></span></li>
+  <li><span><b>Como ela vê o pai e a mãe</b><small>E o que cada um pode fazer para ela se sentir acolhida.</small></span></li>
+  <li><span><b>Irmãos, amigos, família e lar</b><small>Como ela convive e do que precisa em casa.</small></span></li>
+  <li><span><b>Como aprende</b><small>Ideias por idade para brincar, estudar e conversar.</small></span></li>
+  <li><span><b>Vocação, talentos e caminhos</b><small>O que ela tende a gostar de construir e áreas que combinam, sempre como possibilidades.</small></span></li>
+  <li><span><b>Os números mágicos</b><small>A numerologia do nome completo e da data de nascimento.</small></span></li>
+  <li><span><b>Superpoderes e desafios</b><small>E como lidar quando as emoções transbordam.</small></span></li>
+  <li><span><b>Uma carta para a criança</b><small>Para ela ler quando crescer, e páginas para as anotações dos pais.</small></span></li>
+</ul>
+
+<h2>Como funciona</h2>
+<ol class="passos">
+  <li>Você preenche os dados de nascimento da criança.</li>
+  <li>Paga por Pix ou cartão, pelo Mercado Pago.</li>
+  <li>O André prepara o livro e você recebe o PDF no seu e-mail, geralmente em algumas horas.</li>
+</ol>
+
+<form class="form" id="f" novalidate>
+<h2 id="pedido">1. Dados de nascimento da criança</h2>
+<span class="rot">A criança é</span>
+<div class="sexo">
+  <label><input type="radio" name="sexo" value="menina"><span>Menina</span></label>
+  <label><input type="radio" name="sexo" value="menino"><span>Menino</span></label>
+</div>
+<label class="f">Nome completo da criança (como no registro)<input type="text" id="nome" autocomplete="off" maxlength="120"></label>
+<div class="row">
+<label class="f">Data de nascimento<input type="date" id="data" min="1990-01-01"></label>
+<label class="f">Hora de nascimento<input type="time" id="hora"></label>
+</div>
+<label class="chk"><input type="checkbox" id="semhora"><span>Não sei a hora (o livro sai sem as casas; com a hora ele fica mais completo). A hora costuma estar na certidão ou na caderneta da criança.</span></label>
+<label class="f city" style="margin-top:14px">Cidade de nascimento<input type="text" id="cidade" autocomplete="off" placeholder="Digite e escolha na lista"><div id="lista"></div><div class="ok" id="cidok"></div></label>
+
+<h2>2. Onde receber</h2>
+<label class="f">Seu e-mail (pai, mãe ou responsável)<input type="email" id="email" autocomplete="email" inputmode="email"></label>
+<div class="cupom">
+  <label class="f">Cupom (se tiver)<input type="text" id="cupom" autocomplete="off" maxlength="20" autocapitalize="characters" spellcheck="false"></label>
+  <button type="button" id="aplicar">Aplicar</button>
+</div>
+<p class="cupmsg" id="cupmsg" aria-live="polite"></p>
+<label class="chk"><input type="checkbox" id="aceite"><span>Sou pai, mãe ou responsável pela criança. Li e aceito a <a href="../relatorio/politica-relatorio.html" target="_blank" rel="noopener">política de privacidade</a> e entendo que o livro é orientação e autoconhecimento: mostra tendências, não previsões certas.</span></label>
+
+<div class="total"><span>Total</span><b>R$ 38</b></div>
+<button class="pagar" id="btn" type="submit">Pagar e receber o Mapa Infantil</button>
+<p class="err" id="err" role="alert"></p>
+<p class="nota">Pagamento seguro pelo Mercado Pago (Pix ou cartão). Assim que o pagamento é aprovado, o livro é preparado e enviado ao seu e-mail, geralmente em algumas horas. Os dados da criança são usados só para fazer o mapa.</p>
+</form>
+
+<h2>Dúvidas</h2>
+<details><summary>Para qual idade serve?</summary><p>Para bebês e crianças. Os conselhos de aprendizado vêm separados por idade, então o livro acompanha a criança por vários anos.</p></details>
+<details><summary>E se eu não souber a hora do nascimento?</summary><p>Dá para fazer assim mesmo: marque "Não sei a hora". O livro sai sem as casas do mapa. A hora costuma estar na certidão de nascimento ou na caderneta da criança.</p></details>
+<details><summary>O mapa diz o futuro da criança?</summary><p>Não. Ele mostra tendências do jeito de ser, de sentir e de aprender, para ajudar os pais a entender e acolher melhor. Cada criança é única e cresce do seu jeito.</p></details>
+<details><summary>Como e quando eu recebo?</summary><p>Em PDF, no e-mail que você informar, geralmente em algumas horas depois do pagamento. Se não chegar, olhe a caixa de spam e a aba Promoções.</p></details>
+<details><summary>Posso dar de presente?</summary><p>Pode. Preencha com os dados da criança e o seu e-mail; você recebe o PDF e encaminha para a família. É um ótimo presente de chá de bebê ou de aniversário.</p></details>
+
+<a class="cta" href="#pedido" style="margin-top:22px">Quero o mapa do meu filho<small>R$ 38 · PDF no seu e-mail</small></a>
+<a class="zap" id="zap" href="#" target="_blank" rel="noopener">Ficou com alguma dúvida? Chame o André no WhatsApp</a>
+
+<footer>André Medeiros · Astrologia &amp; Numerologia · <a href="https://instagram.com/andreastrologia">@andreastrologia</a></footer>
+</main>
+
+<script src="../motor/cidades.js"></script>
+<script src="../relatorio/config.js"></script>
+<script src="../cupons.js"></script>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const WHATSAPP='5541999231763';
+$('zap').href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent('Olá, André! Tenho uma dúvida sobre o Mapa Infantil.');
+{const h=new Date();h.setMinutes(h.getMinutes()-h.getTimezoneOffset());$('data').max=h.toISOString().slice(0,10)}
+const reais=v=>'R$ '+String(v).replace('.',',');
+
+// ---- cupom: vem do link (?cupom=PRISCILA), fica guardado no aparelho e dá desconto na consulta dos pais
+let cupom=window.cupomAtual?window.cupomAtual():'';
+function mostraCupom(){
+  const box=$('presente'),msg=$('cupmsg');
+  if(!cupom){box.hidden=true;return}
+  const c=window.CUPONS[cupom];
+  $('presenteTxt').innerHTML='<b>Presente da '+c.parceira+':</b> depois do mapa do seu filho, a sua consulta com o André sai de <s>'+reais(window.PRECO_CONSULTA)+'</s> por <b class="v">'+reais(c.consulta)+'</b>. O cupom <b>'+cupom+'</b> fica guardado para você.';
+  box.hidden=false;
+  $('cupom').value=cupom;
+  msg.className='cupmsg bom';msg.textContent='✓ Cupom '+cupom+' aplicado: desconto na sua consulta, depois do Mapa Infantil.';
+}
+function aplicar(){
+  const v=$('cupom').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,''),msg=$('cupmsg');
+  if(!v){cupom='';window.guardarCupom('');msg.className='cupmsg';msg.textContent='';$('presente').hidden=true;return}
+  if(window.CUPONS&&window.CUPONS[v]){cupom=v;window.guardarCupom(v);mostraCupom()}
+  else{cupom='';$('presente').hidden=true;msg.className='cupmsg ruim';msg.textContent='Cupom não encontrado. Confira as letras.'}
+}
+$('aplicar').addEventListener('click',aplicar);
+$('cupom').addEventListener('change',aplicar);
+$('cupom').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();aplicar()}});
+mostraCupom();
+
+// ---- formulário (mesmas regras da página do relatório)
+let cidade=null;
+$('semhora').addEventListener('change',e=>{$('hora').disabled=e.target.checked;if(e.target.checked)$('hora').value=''});
+const ci=$('cidade'),ls=$('lista');
+ci.addEventListener('input',()=>{cidade=null;$('cidok').textContent='';
+  const r=(window.searchCities?window.searchCities(ci.value):[]).slice(0,8);
+  ls.innerHTML='';if(!r.length){ls.style.display='none';return}
+  r.forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c[0];
+    b.onclick=()=>{cidade={nome:c[0],lat:c[1],lon:c[2],fuso:c[3]};ci.value=c[0];ls.style.display='none';$('cidok').textContent='✓ Cidade selecionada'};ls.appendChild(b)});
+  ls.style.display='block'});
+document.addEventListener('click',e=>{if(!e.target.closest('.city'))ls.style.display='none'});
+
+$('f').addEventListener('submit',async e=>{
+  e.preventDefault();const err=$('err');err.textContent='';
+  const cfg=window.RELATORIO_CONFIG||{};
+  const sx=(document.querySelector('input[name=sexo]:checked')||{}).value;
+  if(!sx)return err.textContent='Marque se a criança é menina ou menino.';
+  if($('nome').value.trim().length<3)return err.textContent='Digite o nome completo da criança.';
+  if(!$('data').value)return err.textContent='Informe a data de nascimento.';
+  if(!$('semhora').checked&&!$('hora').value)return err.textContent='Informe a hora de nascimento ou marque "Não sei a hora".';
+  if(!cidade)return err.textContent='Escolha a cidade na lista que aparece ao digitar.';
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('email').value.trim()))return err.textContent='Confira o e-mail.';
+  if(!$('aceite').checked)return err.textContent='Marque a confirmação de que você é responsável pela criança e aceita a política.';
+  if(!cfg.FUNCAO_PEDIDO)return err.textContent='Pagamento ainda não ativado. Fale com o André pelo WhatsApp.';
+  const btn=$('btn');btn.disabled=true;btn.textContent='Abrindo o pagamento…';
+  try{
+    const r=await fetch(cfg.FUNCAO_PEDIDO,{method:'POST',headers:{'Content-Type':'application/json','apikey':cfg.SUPABASE_ANON,'Authorization':'Bearer '+cfg.SUPABASE_ANON},
+      body:JSON.stringify({temas:['infantil_'+sx],nome:$('nome').value.trim(),email:$('email').value.trim(),data:$('data').value,hora:$('semhora').checked?null:$('hora').value,
+        cidade:cidade.nome,lat:cidade.lat,lon:cidade.lon,fuso:cidade.fuso,aceite:true,cupom:cupom||null,origem:'infantil'})});
+    const j=await r.json();
+    if(!r.ok||!j.pagamento)throw new Error(j.erro||'Erro ao abrir o pagamento.');
+    try{localStorage.setItem('ac_ultimo','infantil')}catch(x){}
+    location.href=j.pagamento;
+  }catch(x){err.textContent=x.message||'Erro. Tente de novo.';btn.disabled=false;btn.textContent='Pagar e receber o Mapa Infantil'}
+});
+if(new URLSearchParams(location.search).get('erro'))$('err').textContent='O pagamento não foi concluído. Você pode tentar de novo.';
+})();
+</script>
+</body>
+</html>

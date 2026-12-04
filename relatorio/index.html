@@ -131,6 +131,7 @@ $('f').addEventListener('submit',async e=>{
         cidade:cidade.nome,lat:cidade.lat,lon:cidade.lon,fuso:cidade.fuso,aceite:true})});
     const j=await r.json();
     if(!r.ok||!j.pagamento)throw new Error(j.erro||'Erro ao abrir o pagamento.');
+    try{localStorage.setItem('ac_ultimo',inf?'infantil':'relatorio')}catch(x){}
     location.href=j.pagamento;
   }catch(x){err.textContent=x.message||'Erro. Tente de novo.';btn.disabled=false;total()}
 });
